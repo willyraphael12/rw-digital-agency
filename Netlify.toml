@@ -1,0 +1,14 @@
+[build]
+  command = "npm install && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "18"
+  NPM_FLAGS = "--legacy-peer-deps"
+
+# Disable Corepack if it's causing issues
+[functions]
+  node_bundler = "esbuild"
+
+[context.production.environment]
+  NPM_FLAGS = "--legacy-peer-deps"
